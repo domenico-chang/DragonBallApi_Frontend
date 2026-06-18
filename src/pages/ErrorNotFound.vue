@@ -1,19 +1,15 @@
 <template>
-  <div class="fullscreen bg-blue text-white text-center q-pa-md flex flex-center">
-    <div>
-      <div style="font-size: 30vh">404</div>
-
-      <div class="text-h2" style="opacity: 0.4">Oops. Nothing here...</div>
+  <q-page class="db-page flex flex-center">
+    <div class="text-center">
+      <h1 class="text-h2 text-weight-bold">404</h1>
+      <p class="text-h6">Esta ruta no existe.</p>
 
       <q-btn
-        class="q-mt-xl"
-        color="white"
-        text-color="blue"
-        unelevated
-        to="/"
-        label="Go Home"
+        color="primary"
         no-caps
+        label="Volver al inicio"
+        :to="{ name: 'home' }"
       />
     </div>
-  </div>
+  </q-page>
 </template>

@@ -1,26 +1,41 @@
 const routes = [
   {
     path: '/',
-    component: () => import('@/layouts/MainLayout.vue'),
+    component: () => import('../layouts/MainLayout.vue'),
     children: [
-      { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') },
-      { path: 'test2', component: () => import('@/pages/TestPage.vue') },
+      {
+        path: '',
+        name: 'home',
+        component: () => import('../pages/IndexPage.vue'),
+      },
+      {
+        path: 'characters',
+        name: 'characters',
+        component: () => import('../pages/CharactersPage.vue'),
+      },
+      {
+        path: 'characters/:id',
+        name: 'character-detail',
+        component: () => import('../pages/CharacterDetailPage.vue'),
+        props: true,
+      },
+      {
+        path: 'planets',
+        name: 'planets',
+        component: () => import('../pages/PlanetsPage.vue'),
+      },
+      {
+        path: 'planets/:id',
+        name: 'planet-detail',
+        component: () => import('../pages/PlanetDetailPage.vue'),
+        props: true,
+      },
     ],
   },
-  {
-    path: '/login',
-    component: () => import('@/components/auth/LoginForm.vue'),
-  },
-  {
-    path: '/test',
-    component: () => import('@/pages/TestPage.vue'),
-  },
-  // Always leave this as last one,
-  // but you can also remove it
+
   {
     path: '/:catchAll(.*)*',
-    component: () => import('@/pages/ErrorNotFound.vue'),
+    component: () => import('../pages/ErrorNotFound.vue'),
   },
 ]
 

@@ -1,17 +1,34 @@
 <template>
-  <q-page class="flex flex-center">
-    <div class="column items-center">
-      <img
-        alt="Quasar logo"
-        src="~@/assets/quasar-logo-vertical.svg"
-        style="width: 200px; height: 200px"
+  <q-page class="db-page">
+    <section class="db-container">
+      <HeroSection
+        title="The Dragon Ball API"
+        subtitle="Explora personajes, planetas, transformaciones y datos del universo Dragon Ball usando Vue + Quasar."
       />
 
-      <q-btn class="q-mt-md" color="primary" to="/second" label="Go to Second Page" no-caps />
-    </div>
+      <div class="db-home-actions">
+        <q-btn
+          color="primary"
+          unelevated
+          no-caps
+          size="lg"
+          label="Ver personajes"
+          :to="{ name: 'characters' }"
+        />
+
+        <q-btn
+          color="dark"
+          outline
+          no-caps
+          size="lg"
+          label="Ver planetas"
+          :to="{ name: 'planets' }"
+        />
+      </div>
+    </section>
   </q-page>
 </template>
 
 <script setup>
-//
+import HeroSection from '../components/dragonball/HeroSection.vue'
 </script>
